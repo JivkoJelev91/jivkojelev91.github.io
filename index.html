@@ -3,223 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zhelev Lab · Android apps</title>
-<meta name="description" content="Android apps by Zhelev Lab: OutGym Finder and Crocobu.">
+<title>Zhelev Lab · Android apps and games</title>
+<meta name="description" content="Zhelev Lab makes Android apps and games in Bulgaria: OutGym Finder, a map of outdoor workout spots, and Crocobu, a cosy 3D game about a baby crocodile.">
+<meta name="theme-color" content="#0d0d10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Oswald:wght@600;700&family=Nunito:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@500;600;700;800&family=Oswald:wght@700&family=Marmelad&display=swap">
 <style>
   :root {
-    --page: #f5f5f3;
-    --ink: #141416;
-    --muted: #5f5f68;
-    --line: #e3e3e0;
-    --surface: #ffffff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 12px 32px rgba(0, 0, 0, .10);
-    --shadow-up: 0 1px 2px rgba(0, 0, 0, .06), 0 20px 44px rgba(0, 0, 0, .16);
-    --outgym-bg: #0b0b0f;
-    --outgym-line: #2a2a2e;
-    --outgym-ink: #ffffff;
-    --outgym-muted: #a1a1aa;
-    --outgym-accent: #a3ff12;
-    --croco-bg: #0f2f3a;
-    --croco-line: #22505f;
-    --croco-ink: #f2fbff;
-    --croco-muted: #a8d3da;
-    --croco-accent: #ffd23f;
+    --bg: #0d0d10;
+    --ink: #f4f3ee;
+    --muted: #9b9aa3;
+    --line: rgba(255, 255, 255, .1);
+    --lime: #a3ff12;
+    --sun: #ffd23f;
+    --sea: #19b6c9;
+    --cream: #f4f0e6;
+    color-scheme: dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --page: #0a0a0c;
-      --ink: #f2f2f4;
-      --muted: #9d9da6;
-      --line: #222227;
-      --surface: #131316;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .5);
-      --shadow-up: 0 1px 2px rgba(0, 0, 0, .4), 0 20px 44px rgba(0, 0, 0, .65);
-    }
-  }
-
   * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh;
-    background: var(--page);
-    color: var(--ink);
-    font: 500 16px/1.55 Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  svg { display: block; flex: none; }
+  html { background: var(--bg); overflow-x: clip; }
+  body { margin: 0; color: var(--ink); font: 500 16px/1.55 Manrope, system-ui, sans-serif; background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+  img { display: block; max-width: 100%; }
+  .u { font-family: Unbounded, sans-serif; }
 
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 20px 40px; }
+  /* floating top bar */
+  .top { position: fixed; z-index: 30; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 14px;
+    border-radius: 999px; background: rgba(13, 13, 16, .62); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .top .mark { display: flex; align-items: center; gap: 9px; font: 800 14px Unbounded, sans-serif; margin-right: 10px; white-space: nowrap; }
+  .top .mark img { width: 24px; height: 24px; border-radius: 7px; }
+  .top a.pill { font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; color: #d6d5de; }
+  .top a.pill:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .top a.gh { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #0d0d10; }
 
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
-  .mark img { border-radius: 7px; }
-  .top nav { display: flex; gap: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
-  .top nav a { text-decoration: none; }
-  .top nav a:hover { color: var(--ink); }
+  /* split hero: two worlds, one seam */
+  .split { position: relative; height: min(100svh, 920px); min-height: 600px; display: flex; overflow: hidden; background: #000; }
+  .half { position: relative; flex: 1; overflow: hidden; transition: flex .7s cubic-bezier(.2, .8, .2, 1); }
+  .half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1), filter .7s; }
+  .half.og { clip-path: polygon(0 0, 100% 0, calc(100% - 9vw) 100%, 0 100%); margin-right: -9vw; z-index: 1; }
+  .half.og img { object-position: 38% 50%; filter: saturate(1.1); }
+  .half.cr img { object-position: 74% 50%; }
+  .half::after { content: ''; position: absolute; inset: 0; }
+  .half.og::after { background: linear-gradient(0deg, rgba(0, 0, 0, .75), rgba(0, 0, 0, .1) 55%), rgba(0, 0, 0, .15); }
+  .half.cr::after { background: linear-gradient(0deg, rgba(3, 40, 46, .8), rgba(3, 40, 46, 0) 55%); }
+  .split:hover .half { flex: .8; }
+  .split .half:hover { flex: 1.35; }
+  .split:hover .half:not(:hover) img { filter: saturate(.5) brightness(.6); }
+  .half:hover img { transform: scale(1.04); }
+  .tagline { position: absolute; z-index: 2; bottom: 42px; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+  .og .tagline { left: 48px; }
+  .cr .tagline { right: 48px; text-align: right; align-items: flex-end; }
+  .tagline small { font-size: 12px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+  .tagline b { font: 800 clamp(22px, 2.4vw, 32px)/1.1 Unbounded, sans-serif; }
+  .og .tagline b em { font-style: normal; color: var(--lime); }
+  .cr .tagline b em { font-style: normal; color: var(--sun); }
+  .tagline .go { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; margin-top: 6px; padding: 9px 16px; border-radius: 999px; width: max-content; }
+  .og .go { background: var(--lime); color: #0b0b0f; }
+  .cr .go { background: var(--sun); color: #2b1d00; }
+  .title { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; text-align: center; }
+  .title h1 { margin: 0; font: 900 clamp(64px, 12.5vw, 200px)/.86 Unbounded, sans-serif; letter-spacing: -.05em; color: #fff;
+    text-shadow: 0 4px 0 rgba(0, 0, 0, .25), 0 24px 70px rgba(0, 0, 0, .55); }
+  .title h1 span { display: block; font-size: .42em; letter-spacing: .02em; color: var(--cream); margin-top: .2em; }
+  .title p { margin: 22px 0 0; font-weight: 700; font-size: 17px; color: #ecebe6; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
 
-  header.intro { padding: 72px 0 48px; max-width: 640px; }
-  .intro h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; }
-  .intro p { margin: 0; color: var(--muted); font-size: 18px; max-width: 520px; }
+  /* ribbon */
+  .ribbon { position: relative; z-index: 4; width: 106vw; margin: -26px 0 0 -3vw; transform: rotate(-2.2deg); background: var(--lime); color: #0b0b0f; overflow: hidden; border-block: 3px solid #0b0b0f; }
+  .ribbon.two { margin-top: -18px; transform: rotate(1.6deg); background: var(--sea); color: #04262b; z-index: 3; }
+  .ribbon div { display: flex; width: max-content; animation: slide 28s linear infinite; }
+  .ribbon.two div { animation-direction: reverse; animation-duration: 34s; }
+  .ribbon span { font: 900 22px/1 Unbounded, sans-serif; text-transform: uppercase; padding: 16px 22px; white-space: nowrap; display: flex; align-items: center; gap: 22px; }
+  .ribbon span::after { content: '✦'; font-size: 16px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
 
-  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-  .app {
-    position: relative; display: flex; flex-direction: column;
-    border-radius: 24px; overflow: hidden; isolation: isolate;
-    background: var(--card-bg); color: var(--card-ink);
-    box-shadow: var(--shadow); outline: 1px solid var(--card-line); outline-offset: -1px;
-    transition: transform .25s ease, box-shadow .25s ease;
-  }
-  .app:hover { transform: translateY(-4px); box-shadow: var(--shadow-up); }
-  /* the picture fades into the card itself: no overlay, no seam */
-  .banner { display: block; height: 200px; overflow: hidden; }
-  .banner img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
-    transition: transform .6s ease;
-  }
-  .app:hover .banner img { transform: scale(1.04); }
-  .body { display: flex; flex-direction: column; gap: 12px; padding: 0 26px 26px; flex: 1; }
-  .icon { width: 72px; height: 72px; border-radius: 18px; margin-top: -44px; display: block; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
-  .kind { margin-top: 6px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-  .app h2 { margin: -4px 0 0; line-height: 1.1; }
-  .app h2 a { text-decoration: none; }
-  .app p { margin: 0; color: var(--card-muted); font-size: 15px; }
-  .feats { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
-  .feats li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--card-ink); }
-  .feats svg { width: 18px; height: 18px; color: var(--accent); }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 14px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; height: 46px;
-    padding: 0 20px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none;
-    transition: background .2s, transform .15s;
-  }
-  .btn:active { transform: translateY(1px); }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); }
-  .btn.primary:hover { filter: brightness(1.06); }
-  .btn.ghost { color: var(--card-ink); box-shadow: inset 0 0 0 1px var(--card-line); }
-  .btn.ghost:hover { background: rgba(255, 255, 255, .06); }
-  .btn svg.arrow { transition: transform .18s ease; }
-  .btn:hover svg.arrow { transform: translateX(3px); }
-  .btn:focus-visible, .app h2 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* bento */
+  .wrap { width: min(1240px, 100% - 40px); margin: 0 auto; }
+  .intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; padding: 120px 0 36px; }
+  .intro h2 { margin: 0; font: 800 clamp(34px, 4.6vw, 60px)/1.02 Unbounded, sans-serif; letter-spacing: -.03em; }
+  .intro h2 em { font-style: normal; background: linear-gradient(90deg, var(--lime), var(--sea)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p { margin: 0; color: var(--muted); font-size: 17px; max-width: 440px; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 150px; gap: 16px; }
+  .b { position: relative; margin: 0; border-radius: 26px; overflow: hidden; background: #17171c; border: 1px solid var(--line); }
+  .b > img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .b:hover > img.ph { transform: scale(1.05); }
 
-  .outgym {
-    --card-bg: var(--outgym-bg); --card-ink: var(--outgym-ink); --card-muted: var(--outgym-muted);
-    --card-line: var(--outgym-line); --accent: var(--outgym-accent); --accent-ink: #0b0b0f;
-    background: radial-gradient(120% 60% at 100% 100%, rgba(163, 255, 18, .10), transparent 60%), var(--outgym-bg);
-  }
-  .outgym .banner img { object-position: 50% 52%; }
-  .outgym h2 { font-family: Oswald, Manrope, sans-serif; font-weight: 700; font-size: 32px; text-transform: uppercase; letter-spacing: .02em; }
-  .outgym h2 span { color: var(--outgym-accent); }
+  .app { grid-column: span 3; grid-row: span 4; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; isolation: isolate; }
+  .app::before { content: ''; position: absolute; inset: 0; z-index: -1; }
+  .app > img.ph { z-index: -2; }
+  .app.og::before { background: linear-gradient(0deg, #0b0b0f 18%, rgba(11, 11, 15, .55) 52%, rgba(11, 11, 15, 0) 75%); }
+  .app.cr::before { background: linear-gradient(0deg, #08323a 18%, rgba(8, 50, 58, .55) 52%, rgba(8, 50, 58, 0) 75%); }
+  .app .head { display: flex; align-items: center; gap: 16px; }
+  .app .head img { width: 68px; height: 68px; border-radius: 17px; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+  .app h3 { margin: 0; line-height: 1; }
+  .og h3 { font: 700 44px/1 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  .og h3 span { color: var(--lime); }
+  .cr h3 { font: 400 52px/1 Marmelad, sans-serif; color: #a6ee6e; text-shadow: 0 3px 0 #2e8a22, 0 6px 0 #154a12; }
+  .app .kind { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  .og .kind { color: var(--lime); } .cr .kind { color: var(--sun); }
+  .app p { margin: 16px 0 0; color: #cfcfd6; max-width: 470px; }
+  .cr p { color: #c7e6ea; }
+  .app .acts { display: flex; align-items: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+  .app .acts img { height: 62px; margin: -9px -8px; }
+  .app .site { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .12); backdrop-filter: blur(6px); }
+  .app .site:hover { background: rgba(255, 255, 255, .2); }
 
-  .croco {
-    --card-bg: var(--croco-bg); --card-ink: var(--croco-ink); --card-muted: var(--croco-muted);
-    --card-line: var(--croco-line); --accent: var(--croco-accent); --accent-ink: #2b1d00;
-    background: radial-gradient(120% 60% at 100% 100%, rgba(25, 182, 201, .16), transparent 60%), var(--croco-bg);
-  }
-  .croco .banner img { object-position: 78% 45%; }
-  .croco h2 { font-family: Nunito, Manrope, sans-serif; font-weight: 900; font-size: 34px; }
+  .b.stat { grid-column: span 2; grid-row: span 2; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .stat b { font: 900 64px/1 Unbounded, sans-serif; letter-spacing: -.04em; }
+  .stat span { font-weight: 700; color: var(--muted); font-size: 15px; }
+  .stat.lime { background: var(--lime); color: #0b0b0f; border: 0; }
+  .stat.lime span { color: #2f4a06; }
+  .stat.cream { background: var(--cream); color: #1b1a17; border: 0; }
+  .stat.cream span { color: #6f6a5d; }
+  .b.pic { grid-column: span 2; grid-row: span 2; }
+  .b.pic figcaption { position: absolute; left: 14px; bottom: 14px; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); }
+  .sticker { position: absolute; z-index: 5; width: 170px; padding: 8px 8px 0; background: #fff; border-radius: 18px; transform: rotate(8deg); box-shadow: 0 18px 40px rgba(0, 0, 0, .5); color: #2b1d00; font: 800 13px Manrope; text-align: center; }
+  .sticker img { border-radius: 12px; aspect-ratio: 1; object-fit: cover; }
+  .app .sticker p { margin: 6px 0 8px; color: #2b1d00; font-size: 13px; }
+  .app.cr .sticker { right: 22px; top: 22px; }
 
-  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); }
-  .about h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
-  .about p { margin: 0; color: var(--muted); font-size: 15px; }
-  .about a { color: var(--ink); font-weight: 700; }
-
-  footer { margin-top: 40px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  footer a { text-decoration: none; }
+  /* outro */
+  .outro { padding: 120px 0 40px; text-align: center; }
+  .outro h2 { margin: 0 auto; max-width: 900px; font: 900 clamp(38px, 6.5vw, 92px)/.95 Unbounded, sans-serif; letter-spacing: -.045em; }
+  .outro h2 .o { color: var(--lime); } .outro h2 .c { color: var(--sea); }
+  .outro p { margin: 22px auto 0; color: var(--muted); max-width: 520px; }
+  .outro .row { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .outro .row a { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 800; }
+  .outro .row a.w { background: #fff; color: #0d0d10; }
+  .outro .row a.l { border: 1px solid rgba(255, 255, 255, .25); }
+  footer { width: min(1240px, 100% - 40px); margin: 60px auto 0; padding: 26px 0 36px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px; }
+  footer nav { display: flex; gap: 20px; }
   footer a:hover { color: var(--ink); }
 
-  @media (max-width: 640px) {
-    .top nav { display: none; }
-    header.intro { padding: 48px 0 32px; }
-    .about { grid-template-columns: 1fr; gap: 20px; }
+  @media (max-width: 1000px) {
+    .bento { grid-template-columns: repeat(4, 1fr); }
+    .app { grid-column: span 4; }
+    .b.stat, .b.pic { grid-column: span 2; }
+    .intro { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .top .mark span { display: none; }
+    .top a.pill { padding: 8px 10px; }
+    .split { flex-direction: column; height: auto; min-height: 0; }
+    .half { height: 52svh; min-height: 360px; flex: none !important; }
+    .half.og { height: 64svh; min-height: 460px; }
+    .half.og { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 9vw)); margin: 0 0 -9vw; }
+    .split:hover .half:not(:hover) img { filter: none; }
+    .og .tagline { left: 22px; bottom: 64px; } .cr .tagline { right: 22px; bottom: 50px; }
+    .title { place-items: start center; padding-top: 96px; }
+    .title h1 { font-size: 64px; }
+    .title p { display: none; }
+    .ribbon span { font-size: 16px; padding: 12px 16px; }
+    .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; gap: 12px; }
+    .app { grid-column: span 2; grid-row: span 5; padding: 22px; }
+    .og h3 { font-size: 34px; } .cr h3 { font-size: 42px; }
+    .sticker { width: 120px; }
+    .stat b { font-size: 44px; }
+    .intro { padding-top: 90px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .app, .banner img, .btn, .btn svg.arrow { transition: none; }
-    .app:hover, .app:hover .banner img { transform: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .8.9 1.3 1.6.9l13.3-8.2c.6-.4.6-1.4 0-1.8L7.6 2.9C6.9 2.5 6 3 6 3.8Z" fill="currentColor"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="i-bar" viewBox="0 0 24 24"><path d="M4 21V5M20 21V5M4 7h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7v5M15 7v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M7 12c2-3.3 4.6-5 7.5-5S20 9 21.5 12C20 15 17.4 17 14.5 17S9 15.3 7 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 12 2.5 8.5v7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16.5" cy="11" r="1.2" fill="currentColor"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-hat" viewBox="0 0 24 24"><path d="M3 17h18M6 17c0-6 2.5-10 6-10s6 4 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
   </svg>
 
-  <div class="wrap">
-    <div class="top">
-      <a class="mark" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Zhelev Lab</a>
-      <nav><a href="/outgym-finder/">OutGym Finder</a><a href="/crocobu-site/">Crocobu</a></nav>
-    </div>
+  <nav class="top">
+    <a class="mark" href="/"><img src="/favicon.svg" alt=""><span>Zhelev Lab</span></a>
+    <a class="pill" href="/outgym-finder/">OutGym</a>
+    <a class="pill" href="/crocobu-site/">Crocobu</a>
+    <a class="gh" href="https://github.com/JivkoJelev91" aria-label="GitHub"><svg width="18" height="18"><use href="#i-gh"/></svg></a>
+  </nav>
 
-    <header class="intro">
-      <h1>Small Android apps, made with care.</h1>
-      <p>A fitness map for training outdoors and a cosy 3D game about a baby crocodile. Both free on Google Play.</p>
-    </header>
+  <header class="split">
+    <a class="half og" href="/outgym-finder/">
+      <img src="/outgym-finder/assets/sunset.jpg" alt="">
+      <div class="tagline"><small>OutGym Finder</small><b>One app gets you <em>outside</em>.</b><span class="go">Find a spot <svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+    </a>
+    <a class="half cr" href="/crocobu-site/">
+      <img src="/crocobu-site/img/hero.webp" alt="">
+      <div class="tagline"><small>Crocobu</small><b>The other takes you <em>underwater</em>.</b><span class="go">Meet the croc <svg width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+    </a>
+    <div class="title"><div><h1>Zhelev<span>Lab</span></h1><p>Android apps and games, made in Bulgaria.</p></div></div>
+  </header>
 
-    <main class="apps">
-      <article class="app outgym">
-        <a class="banner" href="/outgym-finder/" tabindex="-1" aria-hidden="true"><img src="/outgym-finder/assets/sunset.jpg" alt="" loading="lazy"></a>
-        <div class="body">
-          <img class="icon" src="/outgym-finder/assets/icon.png" alt="" width="72" height="72">
-          <span class="kind">Outdoor fitness</span>
-          <h2><a href="/outgym-finder/">OutGym <span>Finder</span></a></h2>
-          <p>Find outdoor calisthenics spots near you, see what equipment they have and its condition, and train with a plan.</p>
-          <ul class="feats">
-            <li><svg><use href="#i-pin"/></svg>A map of pull-up bars, dips and rings</li>
-            <li><svg><use href="#i-bar"/></svg>Workouts for every level</li>
-            <li><svg><use href="#i-bolt"/></svg>XP and streaks that keep you going</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="/outgym-finder/">Website <svg class="arrow" width="16" height="16"><use href="#i-arrow"/></svg></a>
-            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.outgym.finder"><svg width="18" height="18"><use href="#i-play"/></svg>Google Play</a>
-          </div>
-        </div>
-      </article>
+  <div class="ribbon" aria-hidden="true"><div>
+    <span>Pull-ups</span><span>Dips</span><span>Street workout</span><span>Streaks</span><span>Map</span><span>Pull-ups</span><span>Dips</span><span>Street workout</span><span>Streaks</span><span>Map</span>
+    <span>Pull-ups</span><span>Dips</span><span>Street workout</span><span>Streaks</span><span>Map</span><span>Pull-ups</span><span>Dips</span><span>Street workout</span><span>Streaks</span><span>Map</span>
+  </div></div>
+  <div class="ribbon two" aria-hidden="true"><div>
+    <span>Hatch</span><span>Swim</span><span>Dive</span><span>Grow</span><span>Explore</span><span>Hatch</span><span>Swim</span><span>Dive</span><span>Grow</span><span>Explore</span>
+    <span>Hatch</span><span>Swim</span><span>Dive</span><span>Grow</span><span>Explore</span><span>Hatch</span><span>Swim</span><span>Dive</span><span>Grow</span><span>Explore</span>
+  </div></div>
 
-      <article class="app croco">
-        <a class="banner" href="/crocobu-site/" tabindex="-1" aria-hidden="true"><img src="/crocobu-site/img/hero.webp" alt="" loading="lazy"></a>
-        <div class="body">
-          <img class="icon" src="/assets/crocobu-icon.png" alt="" width="72" height="72">
-          <span class="kind">Adventure game</span>
-          <h2><a href="/crocobu-site/">Crocobu</a></h2>
-          <p>Hatch a baby crocodile, raise it and explore five water worlds together. A cosy 3D adventure for all ages.</p>
-          <ul class="feats">
-            <li><svg><use href="#i-fish"/></svg>Swim, dive and catch fish</li>
-            <li><svg><use href="#i-shield"/></svg>Missions and a guardian in every world</li>
-            <li><svg><use href="#i-hat"/></svg>Hats, glasses and colours to collect</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="/crocobu-site/">Website <svg class="arrow" width="16" height="16"><use href="#i-arrow"/></svg></a>
-            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.crocobu.game"><svg width="18" height="18"><use href="#i-play"/></svg>Google Play</a>
-          </div>
-        </div>
-      </article>
-    </main>
-
-    <section class="about">
-      <div>
-        <h3>About</h3>
-        <p>Zhelev Lab is one developer in Bulgaria. Each app does one thing and tries to do it well: no clutter, no dark patterns.</p>
-      </div>
-      <div>
-        <h3>Links</h3>
-        <p><a href="/crocobu-site/privacy.html">Crocobu privacy policy</a> · <a href="https://github.com/JivkoJelev91">GitHub</a></p>
-      </div>
+  <main class="wrap">
+    <section class="intro">
+      <h2>Two very different apps. <em>Same obsession with detail.</em></h2>
+      <p>Zhelev Lab is one developer building, designing and publishing everything: from the 3D crocodile's eyelids to the last pull-up bar on the map.</p>
     </section>
 
-    <footer><span>© 2026 Zhelev Lab</span><a href="/app-ads.txt">app-ads.txt</a></footer>
-  </div>
+    <section class="bento">
+      <article class="b app og">
+        <img class="ph" src="/outgym-finder/assets/pull-up.jpg" alt="">
+        <div class="head"><img src="/outgym-finder/assets/icon.png" alt=""><div><span class="kind">App · Fitness</span><h3>OutGym <span>Finder</span></h3></div></div>
+        <p>Find outdoor calisthenics spots near you: pull-up bars, dips and rings. See the equipment and its condition, train, earn XP and add the spots that are missing.</p>
+        <div class="acts">
+          <a href="https://play.google.com/store/apps/details?id=com.outgym.finder"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+          <a class="site" href="/outgym-finder/">Website <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <article class="b app cr">
+        <img class="ph" src="/crocobu-site/img/world.webp" alt="">
+        <figure class="sticker"><img src="/crocobu-site/img/style-0.webp" alt=""><p>Captain Croc</p></figure>
+        <div class="head"><img src="/assets/crocobu-icon.png" alt=""><div><span class="kind">Game · 3D adventure</span><h3>Crocobu</h3></div></div>
+        <p>Hatch a baby crocodile, raise it and explore five water worlds together: catch fish, dive into caves and chase off the guardian of every world.</p>
+        <div class="acts">
+          <a href="https://play.google.com/store/apps/details?id=com.crocobu.game"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+          <a class="site" href="/crocobu-site/">Website <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+
+      <div class="b stat lime"><span>Worlds to explore in Crocobu</span><b>5</b></div>
+      <figure class="b pic"><img class="ph" src="/crocobu-site/img/boss.webp" alt=""><figcaption>Boss fights</figcaption></figure>
+      <div class="b stat cream"><span>Developer, from the first pixel to the store</span><b>1</b></div>
+      <figure class="b pic"><img class="ph" src="/outgym-finder/assets/sunset.jpg" alt="" style="object-position:50% 55%"><figcaption>Train at sunset</figcaption></figure>
+      <figure class="b pic"><img class="ph" src="/crocobu-site/img/swamp.webp" alt=""><figcaption>The Mystic Swamp</figcaption></figure>
+      <figure class="b pic"><img class="ph" src="/crocobu-site/img/ancient.webp" alt=""><figcaption>The Ancient River</figcaption></figure>
+    </section>
+
+    <section class="outro">
+      <h2>Go <span class="o">outside</span>. Or dive <span class="c">in</span>.</h2>
+      <p>Both apps are free on Google Play.</p>
+      <div class="row">
+        <a class="w" href="https://play.google.com/store/apps/developer?id=Zhivko+lab">All apps on Google Play <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <a class="l" href="https://github.com/JivkoJelev91">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Zhelev Lab · Bulgaria</span>
+    <nav><a href="/crocobu-site/privacy.html">Crocobu privacy</a><a href="/app-ads.txt">app-ads.txt</a></nav>
+  </footer>
 </body>
 </html>
