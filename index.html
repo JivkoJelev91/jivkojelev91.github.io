@@ -109,15 +109,6 @@
   .app .site { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .12); backdrop-filter: blur(6px); }
   .app .site:hover { background: rgba(255, 255, 255, .2); }
 
-  .b.stat { grid-column: span 2; grid-row: span 2; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-  .stat b { font: 900 64px/1 Unbounded, sans-serif; letter-spacing: -.04em; }
-  .stat span { font-weight: 700; color: var(--muted); font-size: 15px; }
-  .stat.lime { background: var(--lime); color: #0b0b0f; border: 0; }
-  .stat.lime span { color: #2f4a06; }
-  .stat.cream { background: var(--cream); color: #1b1a17; border: 0; }
-  .stat.cream span { color: #6f6a5d; }
-  .b.pic { grid-column: span 2; grid-row: span 2; }
-  .b.pic figcaption { position: absolute; left: 14px; bottom: 14px; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); }
   .sticker { position: absolute; z-index: 5; width: 170px; padding: 8px 8px 0; background: #fff; border-radius: 18px; transform: rotate(8deg); box-shadow: 0 18px 40px rgba(0, 0, 0, .5); color: #2b1d00; font: 800 13px Manrope; text-align: center; }
   .sticker img { border-radius: 12px; aspect-ratio: 1; object-fit: cover; }
   .app .sticker p { margin: 6px 0 8px; color: #2b1d00; font-size: 13px; }
@@ -139,7 +130,7 @@
   @media (max-width: 1000px) {
     .bento { grid-template-columns: repeat(4, 1fr); }
     .app { grid-column: span 4; }
-    .b.stat, .b.pic { grid-column: span 2; }
+
     .intro { grid-template-columns: 1fr; }
   }
   @media (max-width: 700px) {
@@ -159,7 +150,7 @@
     .app { grid-column: span 2; grid-row: span 5; padding: 22px; }
     .og h3 { font-size: 34px; } .cr h3 { font-size: 42px; }
     .sticker { width: 120px; }
-    .stat b { font-size: 44px; }
+
     .intro { padding-top: 90px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -229,12 +220,6 @@
         </div>
       </article>
 
-      <div class="b stat lime"><span>Worlds to explore in Crocobu</span><b>5</b></div>
-      <figure class="b pic"><img class="ph" src="/crocobu-site/img/boss.webp" alt=""><figcaption>Boss fights</figcaption></figure>
-      <div class="b stat cream"><span>Developer, from the first pixel to the store</span><b>1</b></div>
-      <figure class="b pic"><img class="ph" src="/outgym-finder/assets/sunset.jpg" alt="" style="object-position:50% 55%"><figcaption>Train at sunset</figcaption></figure>
-      <figure class="b pic"><img class="ph" src="/crocobu-site/img/swamp.webp" alt=""><figcaption>The Mystic Swamp</figcaption></figure>
-      <figure class="b pic"><img class="ph" src="/crocobu-site/img/ancient.webp" alt=""><figcaption>The Ancient River</figcaption></figure>
     </section>
 
     <section class="outro">
